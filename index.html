@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>히스토리워십 | History Worship</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    
+
+    <style>
+        /* 1. 메인에서만 스크롤 스냅 활성화 */
+        html {
+            scroll-snap-type: y mandatory;
+        }
+
+        /* 2. 섹션들이 화면에 꽉 차게 설정 (자석 효과의 대상) */
+        .main-hero, 
+        .main-content-section { 
+            scroll-snap-align: start;
+            scroll-snap-stop: always;
+            height: 100vh; /* 화면 꽉 채움 */
+        }
+
+        /* 3. 스크롤 시 헤더 색상 변경을 위한 클래스 */
+        header.active {
+            background-color: rgba(255, 255, 255, 0.95) !important;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        header.active .logo-text, 
+        header.active .nav-menu a {
+            color: #333 !important;
+        }
+        header.active .logo-symbol {
+            background-color: #2a2a72 !important;
+        }
+
+        /* 슬라이더 전체 높이 설정 */
+        .swiper {
+            width: 100%;
+            height: 100vh;
+        }
+
+        .swiper-slide {
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* 화살표 및 도트 색상 변경 (흰색) */
+        :root {
+            --swiper-theme-color: #fff;
+            --swiper-navigation-size: 30px;
+        }
+
+        .swiper-button-next, .swiper-button-prev {
+            text-shadow: 0 0 10px rgba(0,0,0,0.5); /* 어두운 배경에서 잘 보이게 */
+        }
+
+        /* 사역 소개 섹션 레이아웃 */
+        .features-section {
+            background: #000;
+            padding: 0 !important;
+            overflow: hidden;
+        }
+
+        .features-grid {
+            display: flex;
+            width: 100%;
+            height: 100vh;
+            gap: 0;
+        }
+
+        .feature-card {
+            flex: 1;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 80px 40px;
+            color: #fff;
+            text-align: left;
+            transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+            overflow: hidden;
+            border-right: 1px solid rgba(255,255,255,0.1);
+            text-decoration: none;
+        }
+
+        /* 카드별 배경 이미지 및 오버레이 */
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.8s ease;
+            z-index: 1;
+            filter: brightness(0.5); /* 평상시 어둡게 */
+        }
+
+        /* 이미지 경로는 소지하신 파일명으로 수정하세요 */
+        .card-1::before { background-image: linear-gradient(to top, rgba(0,0,0,0.8), transparent), url('IMG_7313.jpeg'); }
+        .card-2::before { background-image: linear-gradient(to top, rgba(0,0,0,0.8), transparent), url('IMG_7314.jpeg'); }
+        .card-3::before { background-image: linear-gradient(to top, rgba(0,0,0,0.8), transparent), url('IMG_7315.jpeg'); }
+
+        /* 호버 효과: 카드가 넓어지고 이미지가 밝아지며 확대됨 */
+        .feature-card:hover { flex: 1.6; }
+        .feature-card:hover::before { transform: scale(1.1); filter: brightness(0.8); }
+
+        .feature-card .content-box {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+        }
+
+        .icon-box {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .feature-card h3 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            letter-spacing: -1px;
+        }
+
+        .feature-card p {
+            font-size: 1rem;
+            line-height: 1.6;
+            opacity: 0.8;
+            margin-bottom: 30px;
+        }
+
+        /* 버튼 스타일 */
+        .more-btn {
+            padding: 10px 25px;
+            border: 1px solid #fff;
+            display: inline-block;
+            color: #fff;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .feature-card:hover .more-btn {
+            background: #fff;
+            color: #000;
+        }
+
+        /* 모바일 대응: 세로로 나열 */
+        @media (max-width: 768px) {
+            .features-grid {
+                flex-direction: column;
+                height: auto;
+            }
+            .feature-card {
+                height: 33.33vh;
+                padding: 40px;
+            }
+            .feature-card:hover { flex: 1; } /* 모바일은 확장 효과 제외 */
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="logo" onclick="location.href='index.html'">
+                <div class="logo-symbol"></div> <span class="logo-text">히스토리워십</span>
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li class="has-mega">
+                        <a href="ministry.html">팀 소개</a>
+                        <div class="mega-menu">
+                            <div class="mega-container">
+                                <div class="mega-column">
+                                    <h4>Social</h4>
+                                    <ul>
+                                        <li><a href="https://instagram.com" target="_blank"><i class="fa-brands fa-instagram"></i> Instagram</a></li>
+                                        <li><a href="https://youtube.com" target="_blank"><i class="fa-brands fa-youtube"></i> YouTube</a></li>
+                                    </ul>
+                                </div>
+                                <div class="mega-column">
+                                    <h4>About Team</h4>
+                                    <ul>
+                                        <li><a href="ministry.html#vision">비전 및 가치</a></li>
+                                        <li><a href="ministry.html#members">멤버 소개</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="has-dropdown">
+                        <a href="team.html">사역 문의</a>
+                        <div class="dropdown-menu">
+                            <div class="mega-column"> <h4>Contact</h4>
+                                <ul>
+                                    <li><a href="team.html#apply">사역 신청</a></li>
+                                    <li><a href="team.html#qna">자주 묻는 질문</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="has-dropdown">
+                        <a href="gallery.html">갤러리</a>
+                        <div class="dropdown-menu">
+                            <div class="mega-column">
+                                <h4>Records</h4>
+                                <ul>
+                                    <li><a href="gallery.html#photo">활동 사진</a></li>
+                                    <li><a href="gallery.html#video">현장 영상</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="has-dropdown">
+                        <a href="login.html">로그인</a>
+                        <div class="dropdown-menu">
+                            <div class="mega-column">
+                                <h4>Account</h4>
+                                <ul>
+                                    <li><a href="login.html">로그인하기</a></li>
+                                    <li><a href="#">회원 가입</a></li>
+                                    <li><a href="#">ID/PW 찾기</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+    <section class="main-hero">
+        <div class="swiper mainSwiper">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide" style="background-image: url('IMG_7314.jpeg');">
+                    <div class="hero-overlay">
+                        <div class="hero-content">
+                            <h1>HISTORY WORSHIP</h1>
+                            <p>예배를 통해 하나님의 역사를 기억합니다</p>
+                            <button class="cta-button" onclick="location.href='ministry.html'">사역 문의하기</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide" style="background-image: url('IMG_7313.jpeg');">
+                    <div class="hero-overlay">
+                        <div class="hero-content">
+                            <h1>Team Introduction</h1>
+                            <p>모든 순간이 하나님께 드려지는 예배가 되길</p>
+                            <button class="cta-button" onclick="location.href='ministry.html'">팀 소개</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-pagination"></div>
+        </div>
+    </section>
+
+    <section class="main-content-section features-section">
+        <div class="features-grid">
+            <a href="ministry.html" class="feature-card card-1">
+                <div class="content-box">
+                    <div class="icon-box">👥</div>
+                    <h3>팀 소개</h3>
+                    <p>히스토리워십의 비전과<br>함께하는 사람들을 소개합니다.</p>
+                    <span class="more-btn">자세히 보기</span>
+                </div>
+            </a>
+
+            <a href="team.html" class="feature-card card-2">
+                <div class="content-box">
+                    <div class="icon-box">✉️</div>
+                    <h3>사역 문의</h3>
+                    <p>집회, 찬양 사역 등<br>사역 신청 및 문의 공간입니다.</p>
+                    <span class="more-btn">자세히 보기</span>
+                </div>
+            </a>
+
+            <a href="gallery.html" class="feature-card card-3">
+                <div class="content-box">
+                    <div class="icon-box">📸</div>
+                    <h3>갤러리</h3>
+                    <p>현장의 생생한 은혜와<br>사역의 기록들을 확인하세요.</p>
+                    <span class="more-btn">자세히 보기</span>
+                </div>
+            </a>
+        </div>
+    </section>
+    
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2026 히스토리워십. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#">Instagram</a>
+                <a href="#">YouTube</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            // 스크롤이 조금이라도 내려가면 배경색 활성화
+            if (window.scrollY > 50) {
+                header.classList.add('active');
+            } else {
+                header.classList.remove('active');
+            }
+        });
+
+        const swiper = new Swiper(".mainSwiper", {
+            loop: true,               // 무한 반복
+            speed: 1000,              // 전환 속도 (1초)
+            autoplay: {
+                delay: 4000,          // 4초마다 자동 넘김
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true,      // 도트 클릭 가능
+            },
+            navigation: {
+                nextEl: ".swiper-button-next",
+                prevEl: ".swiper-button-prev",
+            },
+        });
+    </script>
+
+</body>
+</html>
